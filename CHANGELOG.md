@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.13.0 — 2026-12-20
+
+- **⚠️ Delimiters take the colour of what they delimit.** `scope_recommendations.punct` is bare `punctuation`, which also matched string quotes, comment markers and regex delimiters, so a port that followed the lists as written dimmed quotes to `fg_muted` and lifted `//` and `#` out of the comment colour and its italic. `punctuation.definition.string` now joins `string`, `punctuation.definition.comment` joins `comment`, and `string.regexp punctuation.definition.string` joins `regex`. A port that follows these lists colours those delimiters differently, and can drop any overrides it wrote by hand for them. Python docstring quotes now take `string`, like the docstring itself.
+- **⚠️ Python `self` and `cls` take `lang_var` in signatures too.** `lang_var` gains `variable.language.special.cls`, `variable.parameter.function.language.special.self` and `variable.parameter.function.language.special.cls`, so `def f(self)` no longer shows `self` in the parameter colour while `self.x` shows the keyword colour.
+- New semantic token types `selfParameter` and `clsParameter` (Pylance) with `lang_var`'s role: `keyword`, italic.
+- Gate 3 now checks the fifteen ANSI colours at 4.5:1 on `overlay.find_match` and `overlay.find_match_other`, where a terminal draws search hits, both as `hex` and composited over `bg_terminal`. No value changes: the weakest pair is `ansi.blue` at 4.87:1 and 5.24:1.
+
 ## 0.12.0 — 2026-10-15
 
 - **⚠️ The selections lighten the canvas instead of darkening it:** `overlay.selection` is Sunset at 25 % instead of Darkblack at full strength (`hex` `#1d1d1b` to `#4e4d39`, `hexa` `#1d1d1bff` to `#fbba0040`), and `overlay.selection_inactive` is Sunset at 20 % instead of Darkblack at 55 % (`#192231` to `#42453d`, `hexa` `#1d1d1b8c` to `#fbba0033`). Darkblack at full strength stood 9.1 from the canvas, but almost all of that was hue; it was only 5.2 darker. The selection now sits 13.4 lighter than the canvas, the inactive one 10.3. Every port that paints the selection changes with it: VS Code, Windows Terminal, PowerShell and fish.
