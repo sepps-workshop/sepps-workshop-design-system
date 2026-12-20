@@ -273,6 +273,8 @@ const OVERLAY_CLASSES = {
 };
 /** Selections: text on them, ANSI included, needs SELECTION_TEXT, not AA. */
 const SELECTIONS = ["selection", "selection_inactive"];
+/** Overlays a terminal draws behind ANSI text: selected text and search hits. */
+const TERMINAL_OVERLAYS = [...SELECTIONS, "find_match", "find_match_other"];
 /** [overlay, surfaces, minimum OKLab distance from each surface]. */
 const VISIBLE_OVERLAYS = [
   ["hover", ["bg", "bg_chrome"], 3],
@@ -282,7 +284,7 @@ const VISIBLE_OVERLAYS = [
 ];
 /** Overlays a gate reads by name; each must exist before the gates run. */
 const GATED_BY_NAME = [
-  ...SELECTIONS,
+  ...TERMINAL_OVERLAYS,
   ...VISIBLE_OVERLAYS.map(([name]) => name),
   ...DIFF_STACKS.flat(),
   "slider_active",
@@ -709,22 +711,22 @@ export function check(tokens, raw) {
       // The two are equal (gate 8); both names appear in the report.
       for (const s of ["bg_terminal", "bg"])
         need(`ansi.${slot}`, color, `surface.${s}`, tokens.surface[s], AA);
-      // `hex` is the selection a non-blending port paints; a blending one
+      // `hex` is the overlay a non-blending port paints; a blending one
       // draws the recipe over the terminal background.
-      for (const o of SELECTIONS) {
+      for (const o of TERMINAL_OVERLAYS) {
         need(
           `ansi.${slot}`,
           color,
           `overlay.${o}`,
           tokens.overlay[o].hex,
-          SELECTION_TEXT,
+          textMin(o),
         );
         need(
           `ansi.${slot}`,
           color,
           `overlay.${o} over surface.bg_terminal`,
           over(tokens, o, "bg_terminal"),
-          SELECTION_TEXT,
+          textMin(o),
         );
       }
     }

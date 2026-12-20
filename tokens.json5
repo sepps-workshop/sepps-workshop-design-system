@@ -190,7 +190,15 @@
   // TextMate scopes per slot, most specific first. A rule must never
   // end in a meta.* scope (the build checks this).
   scope_recommendations: {
-    comment: ["comment", "comment.line", "comment.block"],
+    // Delimiters belong to what they delimit: without these, `punct`
+    // (bare `punctuation`) catches quotes, comment markers and regex
+    // slashes, and lifts them out of their string, comment or regex.
+    comment: [
+      "comment",
+      "comment.line",
+      "comment.block",
+      "punctuation.definition.comment",
+    ],
     keyword: [
       "keyword.control",
       "keyword.other",
@@ -200,7 +208,12 @@
       "constant.language",
       "keyword", // catch-all: Go's func/var/struct, preprocessor keywords
     ],
-    string: ["string", "string.quoted", "string.template"],
+    string: [
+      "string",
+      "string.quoted",
+      "string.template",
+      "punctuation.definition.string",
+    ],
     number: ["constant.numeric"],
     function: ["entity.name.function", "support.function"],
     parameter: ["variable.parameter", "entity.name.variable.parameter"],
@@ -222,7 +235,7 @@
     ],
     tag: ["entity.name.tag"],
     attr: ["entity.other.attribute-name"],
-    regex: ["string.regexp"],
+    regex: ["string.regexp", "string.regexp punctuation.definition.string"],
     punct: ["punctuation"],
     variable: ["variable.other.readwrite", "variable.other"],
     property: [
@@ -278,6 +291,10 @@
       "variable.language.this",
       "variable.language.self",
       "variable.language.special.self",
+      "variable.language.special.cls",
+      // Python signatures: `def f(self)` would otherwise be a parameter.
+      "variable.parameter.function.language.special.self",
+      "variable.parameter.function.language.special.cls",
       "variable.language.super",
     ],
     emphasis: ["markup.italic"],
@@ -311,6 +328,9 @@
       typeParameter: "parameter",
       type: "type",
       parameter: { color: "parameter", style: ["italic"] },
+      // Pylance: `self` and `cls`, so they match lang_var, not parameter.
+      selfParameter: { color: "keyword", style: ["italic"] },
+      clsParameter: { color: "keyword", style: ["italic"] },
       variable: "fg",
       property: "fg",
       enumMember: "constant",

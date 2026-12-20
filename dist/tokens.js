@@ -346,7 +346,8 @@ export default {
     "comment": [
       "comment",
       "comment.line",
-      "comment.block"
+      "comment.block",
+      "punctuation.definition.comment"
     ],
     "keyword": [
       "keyword.control",
@@ -360,7 +361,8 @@ export default {
     "string": [
       "string",
       "string.quoted",
-      "string.template"
+      "string.template",
+      "punctuation.definition.string"
     ],
     "number": [
       "constant.numeric"
@@ -395,7 +397,8 @@ export default {
       "entity.other.attribute-name"
     ],
     "regex": [
-      "string.regexp"
+      "string.regexp",
+      "string.regexp punctuation.definition.string"
     ],
     "punct": [
       "punctuation"
@@ -476,6 +479,9 @@ export default {
       "variable.language.this",
       "variable.language.self",
       "variable.language.special.self",
+      "variable.language.special.cls",
+      "variable.parameter.function.language.special.self",
+      "variable.parameter.function.language.special.cls",
       "variable.language.super"
     ],
     "emphasis": [
@@ -532,6 +538,18 @@ export default {
       "type": "type",
       "parameter": {
         "color": "parameter",
+        "style": [
+          "italic"
+        ]
+      },
+      "selfParameter": {
+        "color": "keyword",
+        "style": [
+          "italic"
+        ]
+      },
+      "clsParameter": {
+        "color": "keyword",
         "style": [
           "italic"
         ]

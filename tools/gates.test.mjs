@@ -503,6 +503,15 @@ test("gate 3: ANSI colours stay readable on the terminal selection", () => {
   }, /ansi\.blue .* on overlay\.selection_inactive .*needs 3:1/);
 });
 
+test("gate 3: ANSI colours stay readable on the terminal find matches", () => {
+  assertFails((r) => {
+    r.overlay.find_match.alpha = 0.25;
+  }, /ansi\.blue .* on overlay\.find_match \(.*needs 4\.5:1/);
+  assertFails((r) => {
+    r.overlay.find_match_other.alpha = 0.25;
+  }, /ansi\.blue .* on overlay\.find_match_other over surface\.bg_terminal .*needs 4\.5:1/);
+});
+
 test("gate 4: the dragged slider reaches 3:1", () => {
   assertFails((r) => {
     r.overlay.slider_active.alpha = 0.5;
