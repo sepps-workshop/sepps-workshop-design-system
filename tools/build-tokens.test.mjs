@@ -140,3 +140,24 @@ test("a malformed recipe gets no hex_terminal", () => {
   delete raw.overlay.selection.alpha;
   assert.equal(resolveTokens(raw).overlay.selection.hex_terminal, null);
 });
+
+test("delimiters belong to the slot they delimit, not to punct", () => {
+  const { scope_recommendations: s } = resolveTokens(fresh());
+  assert.ok(s.string.includes("punctuation.definition.string"));
+  assert.ok(s.comment.includes("punctuation.definition.comment"));
+  assert.ok(s.regex.includes("string.regexp punctuation.definition.string"));
+});
+
+test("Python self and cls take lang_var in bodies, signatures and LSP", () => {
+  const t = resolveTokens(fresh());
+  for (const scope of [
+    "variable.language.special.self",
+    "variable.language.special.cls",
+    "variable.parameter.function.language.special.self",
+    "variable.parameter.function.language.special.cls",
+  ])
+    assert.ok(t.scope_recommendations.lang_var.includes(scope), scope);
+  const { types } = t.semantic_token_recommendations;
+  for (const type of ["selfParameter", "clsParameter"])
+    assert.deepEqual(types[type], t.syntax_tokens.extended.lang_var, type);
+});

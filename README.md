@@ -206,8 +206,8 @@ Each resolves to a core slot, a text colour or a semantic role, with an optional
 
 ### Recommendation maps
 
-- `scope_recommendations`: TextMate scopes per slot, most specific first. Use them for `tokenColors`. No rule ends in a `meta.*` scope.
-- `semantic_token_recommendations`: the standard language-server token types and modifiers. Use them for `semanticTokenColors`, and set `"semanticHighlighting": true`.
+- `scope_recommendations`: TextMate scopes per slot, most specific first. Use them for `tokenColors`. No rule ends in a `meta.*` scope. Delimiters go with what they delimit: string quotes take `string`, comment markers `comment` (italic included), regex delimiters `regex`. `punct` (bare `punctuation`) keeps everything else, so a port that copies the lists needs no overrides of its own.
+- `semantic_token_recommendations`: the standard language-server token types and modifiers, plus Pylance's `selfParameter` and `clsParameter`, which take the `lang_var` role like `self` and `cls` in the TextMate scopes. Use them for `semanticTokenColors`, and set `"semanticHighlighting": true`.
 - `workbench_color_roles`: which role colours errors, warnings, git states and bracket pairs. Apply the same role wherever the state appears: squiggle, gutter, overview ruler, status bar, file tree.
 
 ## Semantic roles
@@ -417,7 +417,7 @@ Do not recolour file icons. Recolour only folder icons, where the target support
 
 1. **Text contrast.** `fg`, `fg_muted`, `fg_subtle`, every syntax slot and every semantic foreground reach 4.5:1 on `bg`, `bg_chrome` and `bg_overlay`. `fg` and `fg_muted` reach 4.5:1 on `bg_soft`.
 2. **Text on overlays.** The same colours reach 4.5:1 on every code overlay, and 3:1 on `selection` and `selection_inactive`. `fg` and `fg_muted` reach 4.5:1 on the label overlays. `hover` and `active` are checked the same way on `bg`, `bg_chrome` and `bg_overlay`, and each `diff_*_text` recipe stacked on its `diff_*_line` recipe. Both must also darken each of those surfaces: a faint lightening can pass on contrast alone. The overlays that `shell_roles` uses are checked again composited over `bg_terminal`, together with the text roles of the selected pager row.
-3. **ANSI.** All sixteen colours except `black` reach 4.5:1 on `bg_terminal`, which is the canvas. The same fifteen reach 3:1 on `overlay.selection` and `overlay.selection_inactive`, composited over it, where a terminal draws selected text.
+3. **ANSI.** All sixteen colours except `black` reach 4.5:1 on `bg_terminal`, which is the canvas. The same fifteen reach 3:1 on `overlay.selection` and `overlay.selection_inactive`, where a terminal draws selected text, and 4.5:1 on `overlay.find_match` and `overlay.find_match_other`, where it draws search hits. Each overlay is checked as `hex` and composited over `bg_terminal`.
 4. **Non-text.** `border.control` and `accent` reach 3:1 on every surface. Every overlay border reaches 3:1 on its own fill. `slider_active` reaches 3:1 on `bg` and `bg_chrome`.
 5. **Fills.** The text on each semantic fill, and `accent_on` on `accent` and on `accent_hover`, reach 4.5:1.
 6. **Distinctness.** Slots that must not look alike are at least 7 apart in OKLab (×100; about 2 is just noticeable): the listed syntax pairs, every pair within an ANSI row, and each ANSI colour against its bright version. Two core slots may share a colour only if `syntax_tokens.aliases` lists them together.
