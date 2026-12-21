@@ -92,6 +92,14 @@ npm version minor   # patch | minor | major — must match what was confirmed in
 
 This updates package.json, creates a commit (`v0.3.0`), and creates the git tag `vX.Y.Z`.
 
+Check the signature before pushing; a pushed tag cannot be signed without deleting it:
+
+```bash
+git tag -v vX.Y.Z   # must report a good signature
+```
+
+If it says `no signature found`, delete the local tag (`git tag -d vX.Y.Z`), run `git config --global tag.gpgsign true` and recreate it with the `git tag -s` command under [Tag missing](#tag-missing).
+
 ### Tag missing
 
 When the version commit exists but its tag does not, `npm version` cannot be rerun. Confirm that `package.json`, `meta.version` in `tokens.json5` and the top CHANGELOG section all carry the version and that `HEAD` equals `origin/main`, then create the tag by hand on the version commit, signed and annotated like the ones `npm version` makes:
