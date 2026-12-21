@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.14.0 — 2026-12-21
+
+- **⚠️ Python docstrings take the comment colour.** `scope_recommendations.comment` gains `string.quoted.docstring` and `string.quoted.docstring punctuation.definition.string`, so a docstring and its quotes read as documentation, like a JSDoc block. Before, both fell into `string`; this reverses what 0.13.0 said about docstring quotes. A port that follows these lists colours docstrings differently, and can drop any override it wrote by hand for them.
+
 ## 0.13.0 — 2026-12-20
 
 - **⚠️ Delimiters take the colour of what they delimit.** `scope_recommendations.punct` is bare `punctuation`, which also matched string quotes, comment markers and regex delimiters, so a port that followed the lists as written dimmed quotes to `fg_muted` and lifted `//` and `#` out of the comment colour and its italic. `punctuation.definition.string` now joins `string`, `punctuation.definition.comment` joins `comment`, and `string.regexp punctuation.definition.string` joins `regex`. A port that follows these lists colours those delimiters differently, and can drop any overrides it wrote by hand for them. Python docstring quotes now take `string`, like the docstring itself.
