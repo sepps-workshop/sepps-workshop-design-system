@@ -24,7 +24,7 @@ After cloning, run `git config core.hooksPath .githooks` to enable the gitleaks 
 - When a gate fails: move along the same ladder, then swap roles between brand hues.
 - Racing Red has no tints. Racing Red and Lime Green are signals, not syntax colours.
 - Red as text on a dark surface is `semantic.danger`; red as a fill is `semantic_fill.danger.fill` (Racing Red darkened with Darkblack) with white text.
-- Overlays darken the canvas. A lighter selection fails gate 2.
+- The two selections lighten the canvas on purpose: Sunset, at least 10 lighter than `bg` (gate 9), with text on them at 3:1 (gate 2). `hover` and `active` must darken every surface they sit on (gate 2). Any other code overlay may lighten only as far as code on it keeps 4.5:1.
 - Docs are English, no emoji. Numbers in docs come from `tokens.json` or the build output.
 
 ## Don't
