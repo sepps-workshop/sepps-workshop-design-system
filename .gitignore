@@ -1,3 +1,6 @@
 node_modules/
 .claude/settings.local.json
 .superpowers/
+.env
+.env.*
+!.env.example
