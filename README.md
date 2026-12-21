@@ -206,7 +206,7 @@ Each resolves to a core slot, a text colour or a semantic role, with an optional
 
 ### Recommendation maps
 
-- `scope_recommendations`: TextMate scopes per slot, most specific first. Use them for `tokenColors`. No rule ends in a `meta.*` scope. Delimiters go with what they delimit: string quotes take `string`, comment markers `comment` (italic included), regex delimiters `regex`. `punct` (bare `punctuation`) keeps everything else, so a port that copies the lists needs no overrides of its own.
+- `scope_recommendations`: TextMate scopes per slot, most specific first. Use them for `tokenColors`. No rule ends in a `meta.*` scope. Delimiters go with what they delimit: string quotes take `string`, comment markers `comment` (italic included), regex delimiters `regex`. Python docstrings and their quotes take `comment`: they document the code, like a JSDoc block. `punct` (bare `punctuation`) keeps everything else, so a port that copies the lists needs no overrides of its own.
 - `semantic_token_recommendations`: the standard language-server token types and modifiers, plus Pylance's `selfParameter` and `clsParameter`, which take the `lang_var` role like `self` and `cls` in the TextMate scopes. Use them for `semanticTokenColors`, and set `"semanticHighlighting": true`.
 - `workbench_color_roles`: which role colours errors, warnings, git states and bracket pairs. Apply the same role wherever the state appears: squiggle, gutter, overview ruler, status bar, file tree.
 

@@ -198,6 +198,10 @@
       "comment.line",
       "comment.block",
       "punctuation.definition.comment",
+      // Python docstrings document the code, like a JSDoc block. The quotes
+      // need their own entry, or `string` would claim them.
+      "string.quoted.docstring",
+      "string.quoted.docstring punctuation.definition.string",
     ],
     keyword: [
       "keyword.control",

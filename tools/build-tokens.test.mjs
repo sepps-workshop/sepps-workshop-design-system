@@ -148,6 +148,15 @@ test("delimiters belong to the slot they delimit, not to punct", () => {
   assert.ok(s.regex.includes("string.regexp punctuation.definition.string"));
 });
 
+test("Python docstrings and their quotes take the comment slot", () => {
+  const { scope_recommendations: s } = resolveTokens(fresh());
+  for (const scope of [
+    "string.quoted.docstring",
+    "string.quoted.docstring punctuation.definition.string",
+  ])
+    assert.ok(s.comment.includes(scope), scope);
+});
+
 test("Python self and cls take lang_var in bodies, signatures and LSP", () => {
   const t = resolveTokens(fresh());
   for (const scope of [

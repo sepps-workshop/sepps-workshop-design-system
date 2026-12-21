@@ -347,7 +347,9 @@ export default {
       "comment",
       "comment.line",
       "comment.block",
-      "punctuation.definition.comment"
+      "punctuation.definition.comment",
+      "string.quoted.docstring",
+      "string.quoted.docstring punctuation.definition.string"
     ],
     "keyword": [
       "keyword.control",
