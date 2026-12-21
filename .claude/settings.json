@@ -27,7 +27,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "file=$(jq -r '.tool_input.file_path // empty'); case \"$file\" in */tokens.json|*/dist/tokens.js|*/colors.css|*/preview/*.html) echo \"Blocked: $file is generated. Edit tokens.json5 and run npm run build.\" >&2; exit 2;; esac; exit 0"
+            "command": "command -v jq >/dev/null || { echo \"Blocked: jq is missing, cannot check for generated files\" >&2; exit 2; }; file=$(jq -r '.tool_input.file_path // empty'); case \"$file\" in */tokens.json|*/dist/tokens.js|*/colors.css|*/preview/*.html) echo \"Blocked: $file is generated. Edit tokens.json5 and run npm run build.\" >&2; exit 2;; esac; exit 0"
           }
         ]
       }
